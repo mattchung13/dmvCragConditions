@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Send It? — DMV Crag Conditions</title>
+<meta name="description" content="Live rain and river data for DMV-area climbing crags. Know before you drive.">
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+
+<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY=" crossorigin=""/>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div class="app">
+
+  <header class="topbar">
+    <div class="brand">
+      <span class="brand-mark" aria-hidden="true">
+        <svg viewBox="0 0 32 32" width="22" height="22">
+          <path d="M2 26 L11 10 L15 17 L19 8 L30 26 Z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/>
+        </svg>
+      </span>
+      <div class="brand-text">
+        <h1>Send It?</h1>
+        <p>DMV crag conditions, live</p>
+      </div>
+    </div>
+
+    <div class="ticker" id="ticker" aria-live="polite">
+      <span class="ticker-label">Region status</span>
+      <span class="ticker-value" id="regionStatus">Reading the sky…</span>
+    </div>
+  </header>
+
+  <main class="layout">
+
+    <section class="map-pane">
+      <div id="map"></div>
+      <div class="map-legend">
+        <span class="legend-item"><i class="dot dot-green"></i>Dry &amp; on</span>
+        <span class="legend-item"><i class="dot dot-amber"></i>Give it time</span>
+        <span class="legend-item"><i class="dot dot-red"></i>Stay home</span>
+      </div>
+    </section>
+
+    <aside class="side-pane" id="sidePane">
+
+      <div class="side-header">
+        <h2>Crags</h2>
+        <p class="side-sub">Tap a pin or a crag to check conditions</p>
+      </div>
+
+      <ul class="crag-list" id="cragList" aria-label="Crag list"></ul>
+
+      <div class="detail-card" id="detailCard" hidden>
+        <button class="detail-close" id="detailClose" aria-label="Close details">&times;</button>
+        <div class="detail-eyebrow" id="detailEyebrow">— — —</div>
+        <h3 class="detail-name" id="detailName">Crag name</h3>
+        <p class="detail-meta" id="detailMeta">Rock type · Approach</p>
+
+        <div class="status-banner" id="statusBanner">
+          <span class="status-dot" id="statusDot"></span>
+          <span class="status-text" id="statusText">Checking conditions…</span>
+        </div>
+
+        <dl class="readout-grid" id="readoutGrid">
+          <div class="readout">
+            <dt>Last rain</dt>
+            <dd id="dLastRain">—</dd>
+          </div>
+          <div class="readout">
+            <dt>Now</dt>
+            <dd id="dNowTemp">—</dd>
+          </div>
+          <div class="readout">
+            <dt>Today's high</dt>
+            <dd id="dHigh">—</dd>
+          </div>
+          <div class="readout">
+            <dt>Wind</dt>
+            <dd id="dWind">—</dd>
+          </div>
+          <div class="readout river-readout" id="riverReadout" hidden>
+            <dt>Potomac at Little Falls</dt>
+            <dd id="dRiver">—</dd>
+          </div>
+        </dl>
+
+        <p class="detail-note" id="detailNote"></p>
+      </div>
+
+    </aside>
+
+  </main>
+
+  <footer class="foot">
+    <p>Weather: Open-Meteo · River: USGS Instantaneous Values · Built for the crag rats of the DMV</p>
+  </footer>
+
+</div>
+
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo=" crossorigin=""></script>
+<script src="crags.js"></script>
+<script src="script.js"></script>
+</body>
+</html>
