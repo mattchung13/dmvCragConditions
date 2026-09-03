@@ -167,6 +167,11 @@ h1, h2, h3 { font-family: var(--font-display); margin: 0; }
   background: var(--bg);
 }
 
+/* OpenStreetMap tiles are light by default; invert/adjust to match the dark theme */
+#map .leaflet-tile-pane {
+  filter: invert(1) hue-rotate(200deg) brightness(0.85) contrast(0.9) saturate(0.7);
+}
+
 .map-legend {
   position: absolute;
   left: 14px;

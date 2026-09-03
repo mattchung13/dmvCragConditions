@@ -1,18 +1,10 @@
-## DMV Crag Conditions ##
-
-A live conditions checker for outdoor climbers in the DC / Maryland / Virginia area. Instead of guessing whether a crag is dry enough to climb, this app pulls real-time weather and river data and turns it into a plain-language, color-coded answer: green, amber, or red.
-
-
-
-
-
 # DMV Crag Conditions
 
 Interactive map that checks whether it's actually worth driving out to a climbing crag in the DC/MD/VA area right now, based on recent rain and (for the river-adjacent crags) how high the Potomac is running.
 
 ## Live site
 
-_add GitHub Pages URL here once deployed_
+https://mattchung13.github.io/dmvCragConditions/
 
 ## Why
 
@@ -35,7 +27,11 @@ Each crag has a rock-type-based "dry hours" number (granite dries faster than th
 
 ## Stack
 
-Plain HTML/CSS/JS, no build step. Leaflet for the map, CARTO dark tiles as the basemap.
+Plain HTML/CSS/JS, no build step. Leaflet for the map, OpenStreetMap tiles as the basemap (with a CSS filter to get the dark look).
+
+## A note on the map tiles
+
+Originally this used CARTO's dark basemap tiles. On Aug 28, 2026, CARTO started requiring an API key for their free raster tiles, unkeyed requests get a big "API KEY REQUIRED" watermark stamped across the map. Rather than sign up for a key, I switched to plain OpenStreetMap tiles and used a CSS filter (`invert` + `hue-rotate`) on the tile layer to get back to a dark theme instead of stock OSM's light default. Small example of a third-party dependency changing under you mid-project.
 
 ## Running it locally
 
