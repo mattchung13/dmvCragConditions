@@ -6,6 +6,11 @@ Interactive map that checks whether it's actually worth driving out to a climbin
 
 https://mattchung13.github.io/dmvCragConditions/
 
+
+## Video Demo
+
+https://drive.google.com/file/d/1Xg4wyPFOZ0XH_ZH-OemRVQFMmzxW-ws1/view?usp=sharing
+
 ## Why
 
 Most of the local crags (Carderock, Great Falls) are right on the Potomac and get slick or unclimbable after rain. Regular weather apps don't tell you when it last rained *at the crag* or whether the river is high enough to flood the approach. This does both at once.
