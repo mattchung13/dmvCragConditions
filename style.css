@@ -8,7 +8,7 @@
   --line: #3c372c;
   --text: #ede7da;
   --text-dim: #a89c87;
-  --text-faint: #6f6555;
+  --text-faint: #8a7d68; /* bumped from #6f6555 for contrast against --bg */
 
   --green: #7c9a5c;
   --green-dim: #4d5c3c;
@@ -106,6 +106,45 @@ h1, h2, h3 { font-family: var(--font-display); margin: 0; }
 
 .ticker-value { color: var(--text); }
 
+.ticker-updated {
+  color: var(--text-faint);
+  font-size: 0.7rem;
+}
+
+.refresh-btn {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  background: transparent;
+  border: 1px solid var(--line);
+  color: var(--text-dim);
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  border-radius: var(--radius);
+  padding: 5px 9px;
+  cursor: pointer;
+  transition: background 0.15s ease, color 0.15s ease;
+}
+
+.refresh-btn:hover:not(:disabled) {
+  background: var(--bg-panel);
+  color: var(--text);
+}
+
+.refresh-btn:disabled {
+  opacity: 0.6;
+  cursor: default;
+}
+
+.refresh-btn.spinning svg {
+  animation: spin 0.9s linear infinite;
+}
+
+@keyframes spin {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
+}
+
 /* ---------------------------------------------------
    Layout
 --------------------------------------------------- */
@@ -147,27 +186,45 @@ h1, h2, h3 { font-family: var(--font-display); margin: 0; }
 .legend-item { display: flex; align-items: center; gap: 6px; }
 
 .dot {
-  display: inline-block;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
   width: 9px;
   height: 9px;
   border-radius: 50%;
+  font-size: 7px;
+  line-height: 1;
+  color: rgba(0,0,0,0.55);
 }
 .dot-green { background: var(--green); }
 .dot-amber { background: var(--amber); }
 .dot-red { background: var(--red); }
 
+/* Shape/glyph in addition to color, so status doesn't rely on color alone */
+.dot-green::after { content: ""; }
+.dot-amber::after { content: ""; }
+.dot-red::after { content: ""; }
+
 /* Leaflet marker override */
 .crag-pin {
   width: 18px;
   height: 18px;
-  border-radius: 50%;
   border: 2px solid var(--bg);
   box-shadow: 0 0 0 2px rgba(0,0,0,0.35);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 10px;
+  font-weight: 700;
+  color: rgba(0,0,0,0.55);
 }
-.crag-pin.status-green { background: var(--green); }
-.crag-pin.status-amber { background: var(--amber); }
-.crag-pin.status-red { background: var(--red); }
-.crag-pin.status-loading { background: var(--text-faint); }
+/* Distinct shapes per status: circle / diamond / square, not color alone */
+.crag-pin.status-green { background: var(--green); border-radius: 50%; }
+.crag-pin.status-amber { background: var(--amber); border-radius: 3px; transform: rotate(45deg); }
+.crag-pin.status-amber::after { content: "!"; display: block; transform: rotate(-45deg); }
+.crag-pin.status-red { background: var(--red); border-radius: 3px; }
+.crag-pin.status-red::after { content: "×"; }
+.crag-pin.status-loading { background: var(--text-faint); border-radius: 50%; }
 
 .leaflet-popup-content-wrapper {
   background: var(--bg-panel-raised);
@@ -317,10 +374,18 @@ h1, h2, h3 { font-family: var(--font-display); margin: 0; }
   border-radius: 50%;
   flex: none;
   background: var(--text-faint);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 8px;
+  font-weight: 700;
+  color: rgba(0,0,0,0.55);
 }
 .status-dot.status-green { background: var(--green); box-shadow: 0 0 8px rgba(124,154,92,0.5); }
 .status-dot.status-amber { background: var(--amber); box-shadow: 0 0 8px rgba(201,138,62,0.5); }
+.status-dot.status-amber::after { content: "!"; }
 .status-dot.status-red { background: var(--red); box-shadow: 0 0 8px rgba(177,80,58,0.5); }
+.status-dot.status-red::after { content: "×"; }
 
 .status-text {
   font-family: var(--font-display);

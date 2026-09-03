@@ -169,11 +169,15 @@ function initMap() {
   });
 }
 
+const STATUS_LABEL = { green: "Dry and on", amber: "Give it time", red: "Stay home", loading: "Checking" };
+
 function updatePin(cragId, status) {
   const el = document.getElementById(`pin-${cragId}`);
   if (!el) return;
   el.classList.remove("status-loading", "status-green", "status-amber", "status-red");
   el.classList.add(`status-${status}`);
+  el.setAttribute("role", "img");
+  el.setAttribute("aria-label", STATUS_LABEL[status] || "Unknown status");
 }
 
 /* ---------------------------------------------------
@@ -255,8 +259,12 @@ function renderCondition(crag, cond) {
 
   const statusLabel = { green: "Dry & on", amber: "Give it time", red: "Stay home" }[cond.status];
 
-  document.getElementById("statusDot").className = `status-dot status-${cond.status}`;
+  const statusDot = document.getElementById("statusDot");
+  statusDot.className = `status-dot status-${cond.status}`;
+  statusDot.setAttribute("role", "img");
+  statusDot.setAttribute("aria-label", statusLabel);
   document.getElementById("statusText").textContent = statusLabel;
+  document.getElementById("statusBanner").setAttribute("role", "status");
   document.getElementById("dLastRain").textContent = cond.rainLabel;
   document.getElementById("dNowTemp").textContent = cond.nowTemp != null ? `${cond.nowTemp}°F` : "—";
   document.getElementById("dHigh").textContent = cond.highTemp != null ? `${cond.highTemp}°F` : "—";
@@ -284,11 +292,21 @@ function updateTicker() {
   }
 }
 
+function stampLastUpdated() {
+  const el = document.getElementById("lastUpdated");
+  const now = new Date();
+  el.textContent = `Checked ${now.toLocaleTimeString([], { hour: "numeric", minute: "2-digit" })}`;
+}
+
 /* ---------------------------------------------------
    Boot
 --------------------------------------------------- */
 
 async function loadAll() {
+  const refreshBtn = document.getElementById("refreshBtn");
+  refreshBtn.disabled = true;
+  refreshBtn.classList.add("spinning");
+
   try {
     state.riverData = await fetchRiverData();
   } catch (err) {
@@ -311,6 +329,10 @@ async function loadAll() {
     }
     updateTicker();
   }));
+
+  stampLastUpdated();
+  refreshBtn.disabled = false;
+  refreshBtn.classList.remove("spinning");
 }
 
 document.addEventListener("DOMContentLoaded", () => {
@@ -321,5 +343,6 @@ document.addEventListener("DOMContentLoaded", () => {
     state.activeCragId = null;
     document.querySelectorAll(".crag-item").forEach(el => el.classList.remove("active"));
   });
+  document.getElementById("refreshBtn").addEventListener("click", loadAll);
   loadAll();
 });
